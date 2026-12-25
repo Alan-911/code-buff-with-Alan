@@ -19,7 +19,7 @@ import { COUNTRY_POINTS, WORLD_LAND_PATHS } from './world-map-data'
 import type { FreebuffLiveStats } from '@/server/live-stats'
 import type { LucideIcon } from 'lucide-react'
 
-const INSTALL_COMMAND = 'npm install -g freebuff'
+const INSTALL_COMMAND = 'npm install -g alancode'
 const MAP_SIZE = { width: 1000, height: 520 }
 type CountryPoint = readonly [lat: number, lon: number]
 type PlottedCountry = FreebuffLiveStats['countries'][number] & {
@@ -41,7 +41,7 @@ const SETUP_STEPS = [
   'Open your terminal',
   'Navigate to your project',
   INSTALL_COMMAND,
-  'freebuff',
+  'alancode',
 ]
 
 function formattedTime(iso: string): string {
@@ -121,7 +121,7 @@ function LiveUsersHero({ value }: { value: number }) {
         {value.toLocaleString()}
       </div>
       <div className="relative mt-3 text-sm text-white/56">
-        active Freebuff sessions right now
+        active AlanCode sessions right now
       </div>
     </div>
   )
@@ -190,7 +190,7 @@ function WorldMap({
       <svg
         viewBox={`0 0 ${MAP_SIZE.width} ${MAP_SIZE.height}`}
         role="img"
-        aria-label="World map of live Freebuff users by country"
+        aria-label="World map of live AlanCode users by country"
         className={cn(
           'relative w-full',
           compact ? 'h-[230px] md:h-[380px]' : 'h-[300px] md:h-[520px]',
@@ -346,7 +346,7 @@ function WorldMap({
         <div className="absolute inset-x-6 top-1/2 mx-auto max-w-sm -translate-y-1/2 rounded-lg border border-white/10 bg-black/55 px-5 py-4 text-center backdrop-blur">
           <div className="font-serif text-2xl text-white">Standing by</div>
           <div className="mt-1 text-sm text-white/50">
-            Live sessions will appear here as users start Freebuff.
+            Live sessions will appear here as users start AlanCode.
           </div>
         </div>
       )}
@@ -470,16 +470,16 @@ function InstallCallout() {
         >
           <Image
             src="/logo-icon.png"
-            alt="Freebuff"
+            alt="AlanCode"
             width={32}
             height={32}
             className="rounded-sm"
           />
           <div>
             <div className="font-serif text-xl tracking-widest text-white transition-colors group-hover:text-acid-matrix">
-              freebuff
+              alancode
             </div>
-            <div className="text-sm text-white/50">The free coding agent</div>
+            <div className="text-sm text-white/50">AI coding agent</div>
           </div>
         </Link>
 
@@ -563,7 +563,7 @@ export default function LiveClient({
                       }}
                     />
                   </span>
-                  Freebuff live
+                  AlanCode live
                 </h1>
                 {hasMounted && (
                   <span className="whitespace-nowrap text-sm text-white/45 md:text-base">
@@ -572,7 +572,7 @@ export default function LiveClient({
                 )}
               </div>
               <p className="mt-4 max-w-2xl text-base leading-7 text-white/54 md:text-lg">
-                Real-time Freebuff sessions across every country we can
+                Real-time AlanCode sessions across every country we can
                 identify, refreshed as people start coding.
               </p>
             </div>

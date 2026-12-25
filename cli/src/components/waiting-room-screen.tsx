@@ -202,11 +202,11 @@ const TakeoverPrompt: React.FC = () => {
       }}
     >
       <text style={{ fg: theme.foreground }} attributes={TextAttributes.BOLD}>
-        Freebuff is already running
+        AlanCode is already running
       </text>
 
       <text style={{ fg: theme.muted }}>
-        Only one freebuff instance is allowed at a time.
+        Only one AlanCode instance is allowed at a time.
       </text>
 
       <box style={{ flexDirection: 'row', gap: 2, marginTop: 1 }}>
@@ -652,20 +652,20 @@ export const WaitingRoomScreen: React.FC<WaitingRoomScreenProps> = ({
                         <span fg={theme.foreground}>{session.countryCode}</span>
                       </>
                     )}
-                    . Freebuff can't be used from anonymized networks. Press
+                    . AlanCode can't be used from anonymized networks. Press
                     Ctrl+C to exit.
                   </>
                 ) : session.countryCode === 'UNKNOWN' ? (
                   <>
                     We couldn't verify an eligible location for this request.
                     VPN, Tor, proxy, or unknown-location traffic can't use
-                    freebuff. Press Ctrl+C to exit.
+                    AlanCode. Press Ctrl+C to exit.
                   </>
                 ) : (
                   <>
                     We detected your location as{' '}
                     <span fg={theme.foreground}>{session.countryCode}</span>,
-                    which is outside the countries where freebuff is currently
+                    which is outside the countries where AlanCode is currently
                     offered. Press Ctrl+C to exit.
                   </>
                 )}
@@ -682,8 +682,8 @@ export const WaitingRoomScreen: React.FC<WaitingRoomScreenProps> = ({
                 ⚠ Account unavailable
               </text>
               <text style={{ fg: theme.muted, wrapMode: 'word' }}>
-                This account has been suspended and can't use freebuff. If you
-                think this is a mistake, contact support@codebuff.com. Press
+                This account has been suspended and can't use AlanCode. If you
+                think this is a mistake, contact support. Press
                 Ctrl+C to exit.
               </text>
             </>

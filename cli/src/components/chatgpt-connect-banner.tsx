@@ -10,6 +10,7 @@ import {
   getChatGptOAuthStatus,
   stopChatGptOAuthServer,
 } from '../utils/chatgpt-oauth'
+import { IS_FREEBUFF } from '../utils/constants'
 import { BORDER_CHARS } from '../utils/ui-constants'
 
 type FlowState =
@@ -198,8 +199,7 @@ export async function handleChatGptAuthCode(code: string): Promise<{
     stopChatGptOAuthServer()
     return {
       success: true,
-      message:
-        'Successfully connected your ChatGPT subscription! Codebuff will use it for supported OpenAI streaming requests.',
+      message: `Successfully connected your ChatGPT subscription! ${IS_FREEBUFF ? 'AlanCode' : 'Codebuff'} will use it for supported OpenAI streaming requests.`,
     }
   } catch (err) {
     return {

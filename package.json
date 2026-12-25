@@ -29,6 +29,8 @@
     "format": "prettier --write \"**/*.{ts,tsx,json,md}\"",
     "release:cli": "bun run --cwd=cli release",
     "release:sdk": "bun run --cwd=sdk release",
+    "dev:alancode": "FREEBUFF_MODE=true bun --cwd cli dev",
+    "build:alancode": "bun freebuff/cli/build.ts 1.0.0",
     "dev:freebuff": "FREEBUFF_MODE=true bun --cwd cli dev",
     "release:freebuff": "bun run --cwd=freebuff release",
     "clean-ts": "find . -name '*.tsbuildinfo' -type f -delete && find . -name '.next' -type d -exec rm -rf {} + 2>/dev/null || true && find . -name 'node_modules' -type d -exec rm -rf {} + 2>/dev/null || true && bun install",

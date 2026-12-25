@@ -11,7 +11,7 @@ const zlib = require('zlib')
 const tar = require('tar')
 const { createReleaseHttpClient } = require('./http')
 
-const packageName = 'freebuff'
+const packageName = 'alancode'
 
 /**
  * Terminal escape sequences to reset terminal state after the child process exits.
@@ -58,8 +58,8 @@ function createConfig(packageName) {
     configDir,
     binaryName,
     binaryPath: path.join(configDir, binaryName),
-    metadataPath: path.join(configDir, 'freebuff-metadata.json'),
-    tempDownloadDir: path.join(configDir, '.freebuff-download-temp'),
+    metadataPath: path.join(configDir, 'alancode-metadata.json'),
+    tempDownloadDir: path.join(configDir, '.alancode-download-temp'),
     userAgent: `${packageName}-cli`,
     requestTimeout: 20000,
   }
@@ -405,7 +405,7 @@ async function downloadBinary(version) {
   }
 
   term.clearLine()
-  console.log('Download complete! Starting Freebuff...')
+  console.log('Download complete! Starting AlanCode...')
 }
 
 async function ensureBinaryExists() {
@@ -430,7 +430,7 @@ async function ensureBinaryExists() {
     await downloadBinary(version)
   } catch (error) {
     term.clearLine()
-    console.error('❌ Failed to download freebuff:', error.message)
+    console.error('❌ Failed to download alancode:', error.message)
     console.error('Please check your internet connection and try again')
     if (!getProxyUrl()) {
       console.error(
@@ -489,7 +489,7 @@ async function checkForUpdates(runningProcess, exitListener) {
       })
 
       newChild.on('error', (err) => {
-        console.error('Failed to start freebuff:', err.message)
+        console.error('Failed to start alancode:', err.message)
         process.exit(1)
       })
 
@@ -544,7 +544,7 @@ function printCrashDiagnostics(code, signal) {
   console.error(`  Binary:   ${CONFIG.binaryPath}`)
   console.error('')
   console.error('Please report this issue at:')
-  console.error('  https://github.com/CodebuffAI/codebuff/issues')
+  console.error('  https://github.com/Alan-911/code-buff-with-Alan/issues')
   console.error('')
 }
 
@@ -564,7 +564,7 @@ async function main() {
   child.on('exit', exitListener)
 
   child.on('error', (err) => {
-    console.error('Failed to start freebuff:', err.message)
+    console.error('Failed to start alancode:', err.message)
     process.exit(1)
   })
 

@@ -149,7 +149,7 @@ const ALL_SLASH_COMMANDS: SlashCommand[] = [
   {
     id: 'feedback',
     label: 'feedback',
-    description: IS_FREEBUFF ? 'Share general feedback about Freebuff' : 'Share general feedback about Codebuff',
+    description: IS_FREEBUFF ? 'Share general feedback about AlanCode' : 'Share general feedback about Codebuff',
   },
   {
     id: 'bash',

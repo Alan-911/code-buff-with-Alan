@@ -1,15 +1,15 @@
 import { env } from '@codebuff/common/env'
 
 export const siteConfig = {
-  title: 'Freebuff',
+  title: 'AlanCode',
   description:
-    "The free coding agent. No subscription. No configuration. Start in seconds.",
+    'Your AI coding agent in the terminal. No subscription. No configuration. Start in seconds.',
   keywords: () => [
-    'Freebuff',
-    'Free Coding Agent',
+    'AlanCode',
+    'alancode',
+    'AI Coding Agent',
     'AI Coding Assistant',
     'Terminal AI',
-    'Codebuff',
     'TypeScript',
     'React',
   ],

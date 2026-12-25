@@ -19,7 +19,7 @@ import { HeroGrid } from '@/components/hero-grid'
 import { Icons } from '@/components/icons'
 import { cn } from '@/lib/utils'
 
-const INSTALL_COMMAND = 'npm install -g freebuff'
+const INSTALL_COMMAND = 'npm install -g alancode'
 
 const editors = [
   { name: 'VS Code', icon: '/logos/visual-studio.png' },
@@ -129,8 +129,8 @@ export default function GetStartedClient({
             >
               <h1 className="text-2xl md:text-3xl font-bold mb-2 font-serif">
                 {referrerName
-                  ? `${referrerName} invited you to try Freebuff!`
-                  : 'Welcome to Freebuff! 🎉'}
+                  ? `${referrerName} invited you to try AlanCode!`
+                  : 'Welcome to AlanCode! 🎉'}
               </h1>
               <p className="text-muted-foreground">
                 {referrerName
@@ -146,7 +146,7 @@ export default function GetStartedClient({
                 <div className="flex items-start gap-4">
                   <StepBadge number={1} />
                   <div className="flex-1 space-y-4">
-                    <h3 className="text-lg font-semibold">Install Freebuff</h3>
+                    <h3 className="text-lg font-semibold">Install AlanCode</h3>
                     <CommandBlock command={INSTALL_COMMAND} />
 
                     {/* Collapsible help */}
@@ -294,17 +294,17 @@ export default function GetStartedClient({
                 </div>
               </StepContainer>
 
-              {/* Step 3: Run Freebuff */}
+              {/* Step 3: Run AlanCode */}
               <StepContainer isLast>
                 <div className="flex items-start gap-4">
                   <StepBadge number={3} />
                   <div className="flex-1 space-y-4">
-                    <h3 className="text-lg font-semibold">Run Freebuff</h3>
+                    <h3 className="text-lg font-semibold">Run AlanCode</h3>
                     <p className="text-muted-foreground text-sm">
                       That&apos;s it — start chatting with the AI to build
                       faster.
                     </p>
-                    <CommandBlock command="freebuff" />
+                    <CommandBlock command="alancode" />
                   </div>
                 </div>
               </StepContainer>

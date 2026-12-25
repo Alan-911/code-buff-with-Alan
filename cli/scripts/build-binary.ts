@@ -402,7 +402,11 @@ async function ensureOpenTuiNativeBundle(targetInfo: TargetInfo) {
         extractDirForTar,
       ]
       if (process.platform === 'win32') {
-        tarArgs.unshift('--force-local')
+        const tarVersion = spawnSync('tar', ['--version'], { encoding: 'utf8' })
+        const versionOut = `${tarVersion.stdout ?? ''}${tarVersion.stderr ?? ''}`
+        if (!/bsdtar/i.test(versionOut)) {
+          tarArgs.unshift('--force-local')
+        }
       }
 
       runCommand('tar', tarArgs)

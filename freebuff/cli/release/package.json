@@ -1,14 +1,14 @@
 {
-  "name": "freebuff",
+  "name": "alancode",
   "version": "0.0.93",
-  "description": "The world's strongest free coding agent",
+  "description": "AlanCode — AI coding agent in your terminal",
   "license": "MIT",
   "bin": {
-    "freebuff": "index.js"
+    "alancode": "index.js"
   },
   "scripts": {
     "postinstall": "node postinstall.js",
-    "preuninstall": "node -e \"const fs = require('fs'); const path = require('path'); const os = require('os'); const binaryPath = path.join(os.homedir(), '.config', 'manicode', process.platform === 'win32' ? 'freebuff.exe' : 'freebuff'); try { fs.unlinkSync(binaryPath) } catch (e) { /* ignore if file doesn't exist */ }\""
+    "preuninstall": "node -e \"const fs = require('fs'); const path = require('path'); const os = require('os'); const binaryPath = path.join(os.homedir(), '.config', 'manicode', process.platform === 'win32' ? 'alancode.exe' : 'alancode'); try { fs.unlinkSync(binaryPath) } catch (e) { /* ignore if file doesn't exist */ }\""
   },
   "files": [
     "index.js",
@@ -33,9 +33,9 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/CodebuffAI/codebuff.git"
+    "url": "https://github.com/Alan-911/code-buff-with-Alan.git"
   },
-  "homepage": "https://codebuff.com",
+  "homepage": "https://github.com/Alan-911/code-buff-with-Alan",
   "publishConfig": {
     "access": "public"
   }

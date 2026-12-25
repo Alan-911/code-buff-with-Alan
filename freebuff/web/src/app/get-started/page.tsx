@@ -18,8 +18,8 @@ export async function generateMetadata({
   const resolvedSearchParams = await searchParams
   const referrerName = normalizeReferrer(resolvedSearchParams.referrer)
   const title = referrerName
-    ? `${referrerName} invited you to try Freebuff!`
-    : 'Get Started with Freebuff'
+    ? `${referrerName} invited you to try AlanCode!`
+    : 'Get Started with AlanCode'
 
   return {
     title,

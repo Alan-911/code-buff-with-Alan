@@ -9,7 +9,7 @@ const binaryPath = path.join(
   os.homedir(),
   '.config',
   'manicode',
-  process.platform === 'win32' ? 'freebuff.exe' : 'freebuff'
+  process.platform === 'win32' ? 'alancode.exe' : 'alancode'
 );
 
 try {
@@ -19,15 +19,15 @@ try {
 }
 
 console.log('\n');
-console.log('⚡ Welcome to Freebuff!');
+console.log('⚡ Welcome to AlanCode!');
 console.log('\n');
 console.log('To get started:');
 console.log('  1. cd to your project directory');
-console.log('  2. Run: freebuff');
+console.log('  2. Run: alancode');
 console.log('\n');
 console.log('Example:');
 console.log('  $ cd ~/my-project');
-console.log('  $ freebuff');
+console.log('  $ alancode');
 console.log('\n');
-console.log('For more information, visit: https://codebuff.com/docs');
+console.log('For more information, visit: https://github.com/Alan-911/code-buff-with-Alan');
 console.log('\n');

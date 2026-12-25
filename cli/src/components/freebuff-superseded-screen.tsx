@@ -44,13 +44,13 @@ export const FreebuffSupersededScreen: React.FC = () => {
         style={{ fg: theme.foreground, marginBottom: 1 }}
         attributes={TextAttributes.BOLD}
       >
-        Another freebuff instance took over this account.
+        Another AlanCode instance took over this account.
       </text>
       <text style={{ fg: theme.muted, wrapMode: 'word' }}>
         Only one CLI per account can be active at a time.
       </text>
       <text style={{ fg: theme.muted, wrapMode: 'word' }}>
-        Close the other instance, then restart freebuff here.
+        Close the other instance, then restart alancode here.
       </text>
       <box style={{ marginTop: 1 }}>
         <text style={{ fg: theme.muted }}>

@@ -26,11 +26,11 @@ if (!version) {
   process.exit(1)
 }
 
-console.log(`Building Freebuff v${version}...`)
+console.log(`Building AlanCode v${version}...`)
 
 const result = spawnSync(
   'bun',
-  ['cli/scripts/build-binary.ts', 'freebuff', version],
+  ['cli/scripts/build-binary.ts', 'alancode', version],
   {
     cwd: repoRoot,
     stdio: 'inherit',
@@ -42,8 +42,8 @@ const result = spawnSync(
 )
 
 if (result.status !== 0) {
-  console.error('Freebuff build failed')
+  console.error('AlanCode build failed')
   process.exit(result.status ?? 1)
 }
 
-console.log(`✅ Freebuff v${version} built successfully`)
+console.log(`✅ AlanCode v${version} built successfully`)

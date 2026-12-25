@@ -109,10 +109,10 @@ function parseArgs(): ParsedArgs {
   const program = new Command()
 
   if (IS_FREEBUFF) {
-    // Freebuff: simplified CLI - no prompt args, no agent override, no clear-logs
+    // AlanCode: simplified CLI - no prompt args, no agent override, no clear-logs
     program
-      .name('freebuff')
-      .description('Freebuff - Free AI coding assistant')
+      .name('alancode')
+      .description('AlanCode - AI coding assistant')
       .version(loadPackageVersion(), '-v, --version', 'Print the CLI version')
       .option(
         '--continue [conversation-id]',

@@ -15,14 +15,14 @@ import { Icons } from '@/components/icons'
 import { cn } from '@/lib/utils'
 import { HomepageLiveStats } from './live/live-summary'
 
-const INSTALL_COMMAND = 'npm install -g freebuff'
+const INSTALL_COMMAND = 'npm install -g alancode'
 
-const headlineWords = ['The', 'free', 'coding', 'agent']
+const headlineWords = ['AlanCode:', 'AI', 'coding', 'agent']
 
 const faqs = [
   {
     question: 'How can it be free?',
-    answer: 'Freebuff is supported by text ads shown in the CLI.',
+    answer: 'AlanCode is supported by text ads shown in the CLI.',
   },
   {
     question: 'What models do you use?',
@@ -30,14 +30,14 @@ const faqs = [
       'In full mode, you can choose from:\n\n- DeepSeek V4 Pro: smartest. Its API collects data for training.\n- Kimi K2.6: balanced.\n- DeepSeek V4 Flash: most efficient. Its API also collects data for training.\n- MiniMax M2.7: fastest.\n\nLimited mode uses DeepSeek V4 Flash only.\n\nAlso, Gemini 3.1 Flash Lite handles file finding and research. Connect your ChatGPT subscription to unlock GPT-5.4 for deep thinking.',
   },
   {
-    question: 'Which countries is Freebuff available in?',
+    question: 'Which countries is AlanCode available in?',
     answer:
-      'All countries. Freebuff is available in "full" or "limited" mode. The following countries have full access:\n\nUnited States, Canada, United Kingdom, Australia, New Zealand, Norway, Sweden, Netherlands, Denmark, Germany, France, Italy, Spain, Portugal, Finland, Belgium, Luxembourg, Liechtenstein, Switzerland, Austria, Singapore, Malta, Israel, Ireland, and Iceland.\n\nIf you are outside those countries or using a VPN, Freebuff still works in limited mode.',
+      'All countries. AlanCode is available in "full" or "limited" mode. The following countries have full access:\n\nUnited States, Canada, United Kingdom, Australia, New Zealand, Norway, Sweden, Netherlands, Denmark, Germany, France, Italy, Spain, Portugal, Finland, Belgium, Luxembourg, Liechtenstein, Switzerland, Austria, Singapore, Malta, Israel, Ireland, and Iceland.\n\nIf you are outside those countries or using a VPN, AlanCode still works in limited mode.',
   },
   {
     question: 'What is limited mode?',
     answer:
-      'Limited mode lets you use Freebuff outside the full-access countries, or while using a VPN. It includes DeepSeek V4 Flash only, with 5 one-hour sessions per day.',
+      'Limited mode lets you use AlanCode outside the full-access countries, or while using a VPN. It includes DeepSeek V4 Flash only, with 5 one-hour sessions per day.',
   },
   {
     question: 'Are you training on my data?',
@@ -50,8 +50,8 @@ const faqs = [
       "We don't store your codebase. We only collect minimal logs for debugging purposes.",
   },
   {
-    question: 'What else is cool in Freebuff?',
-    answer: `Freebuff comes with 9 specialized subagents:
+    question: 'What else is cool in AlanCode?',
+    answer: `AlanCode comes with 9 specialized subagents:
 - file-picker finds relevant files across your codebase
 - code-reviewer gives critical feedback on your changes
 - browser-use lets the AI control a real browser to test your app
@@ -75,12 +75,12 @@ const setupSteps = [
     command: 'cd /path/to/your-repo',
   },
   {
-    label: 'Install Freebuff',
-    command: 'npm install -g freebuff',
+    label: 'Install AlanCode',
+    command: 'npm install -g alancode',
   },
   {
-    label: 'Run Freebuff',
-    command: 'freebuff',
+    label: 'Run AlanCode',
+    command: 'alancode',
   },
 ]
 
@@ -457,19 +457,19 @@ export default function HomeClient() {
           >
             <Image
               src="/logo-icon.png"
-              alt="Freebuff"
+              alt="AlanCode"
               width={28}
               height={28}
               className="rounded-sm opacity-60 group-hover:opacity-100 transition-all duration-300 group-hover:brightness-110"
             />
             <span className="text-xl tracking-widest font-serif text-zinc-400 group-hover:text-white transition-colors duration-200">
-              freebuff
+              alancode
             </span>
           </Link>
 
           <nav className="flex items-center space-x-1">
             <Link
-              href="https://github.com/CodebuffAI/codebuff"
+              href="https://github.com/Alan-911/code-buff-with-Alan"
               target="_blank"
               rel="noopener noreferrer"
               className="relative font-medium px-3 py-2 rounded-md transition-all duration-200 text-zinc-400 hover:text-white flex items-center gap-2 text-sm"

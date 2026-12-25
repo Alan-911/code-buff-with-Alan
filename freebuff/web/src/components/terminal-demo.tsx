@@ -4,8 +4,8 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { useState, useEffect } from 'react'
 
 const DEMO_LINES = [
-  { type: 'prompt', text: '$ freebuff' },
-  { type: 'output', text: '  Welcome to Freebuff — the free AI coding agent' },
+  { type: 'prompt', text: '$ alancode' },
+  { type: 'output', text: '  Welcome to AlanCode — your AI coding agent' },
   { type: 'output', text: '' },
   { type: 'user', text: '> add dark mode support to the settings page' },
   { type: 'output', text: '' },

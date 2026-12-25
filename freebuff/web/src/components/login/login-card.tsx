@@ -65,14 +65,14 @@ export function LoginCard({ authCode }: { authCode?: string | null }) {
               />
               <Image
                 src="/logo-icon.png"
-                alt="Freebuff"
+                alt="AlanCode"
                 width={48}
                 height={48}
                 className="relative rounded-sm"
               />
             </div>
             <span className="text-2xl tracking-widest font-serif text-white">
-              freebuff
+              alancode
             </span>
           </div>
 
@@ -80,8 +80,8 @@ export function LoginCard({ authCode }: { authCode?: string | null }) {
             <CardHeader className="text-center">
               <CardDescription className="text-white text-base">
                 {authCode
-                  ? 'Continue to sign in to Freebuff.'
-                  : 'Sign in to get started with Freebuff.'}
+                  ? 'Continue to sign in to AlanCode.'
+                  : 'Sign in to get started with AlanCode.'}
               </CardDescription>
             </CardHeader>
 

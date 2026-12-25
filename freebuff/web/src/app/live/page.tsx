@@ -12,17 +12,17 @@ export const revalidate = 0
 export async function generateMetadata(): Promise<Metadata> {
   const canonical = `${env.NEXT_PUBLIC_CODEBUFF_APP_URL}/live`
   return {
-    title: 'Live Freebuff Users',
-    description: 'Live aggregate Freebuff usage by country and model.',
+    title: 'Live AlanCode Users',
+    description: 'Live aggregate AlanCode usage by country and model.',
     alternates: {
       canonical,
     },
     openGraph: {
-      title: 'Live Freebuff Users',
-      description: 'Live aggregate Freebuff usage by country and model.',
+      title: 'Live AlanCode Users',
+      description: 'Live aggregate AlanCode usage by country and model.',
       url: canonical,
       type: 'website',
-      siteName: 'Freebuff',
+      siteName: 'AlanCode',
     },
   }
 }

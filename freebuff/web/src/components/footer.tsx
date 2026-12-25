@@ -17,17 +17,17 @@ export function Footer() {
             <div className="flex items-center space-x-2">
               <Image
                 src="/logo-icon.png"
-                alt="Freebuff"
+                alt="AlanCode"
                 width={24}
                 height={24}
                 className="rounded-sm"
               />
               <span className="text-lg tracking-widest font-serif text-white">
-                freebuff
+                alancode
               </span>
             </div>
             <p className="mt-2 text-sm text-muted-foreground">
-              The free coding agent
+              AI coding agent in your terminal
             </p>
           </div>
 
@@ -35,25 +35,11 @@ export function Footer() {
             <h3 className="font-semibold mb-3">Links</h3>
             <nav className="flex flex-col space-y-2">
               <Link
-                href="https://codebuff.com"
-                target="_blank"
-                className="text-sm text-muted-foreground hover:text-primary"
-              >
-                Codebuff
-              </Link>
-              <Link
-                href="https://github.com/CodebuffAI/codebuff"
+                href="https://github.com/Alan-911/code-buff-with-Alan"
                 target="_blank"
                 className="text-sm text-muted-foreground hover:text-primary"
               >
                 GitHub
-              </Link>
-              <Link
-                href="https://codebuff.com/discord"
-                target="_blank"
-                className="text-sm text-muted-foreground hover:text-primary"
-              >
-                Discord
               </Link>
             </nav>
           </div>
@@ -74,7 +60,7 @@ export function Footer() {
                 Terms of Service
               </Link>
               <span className="text-xs text-muted-foreground mt-1">
-                © {new Date().getFullYear()} Freebuff
+                © {new Date().getFullYear()} AlanCode
               </span>
             </nav>
           </div>

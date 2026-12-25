@@ -91,8 +91,8 @@ const Onboard = async ({ searchParams }: PageProps) => {
       <StatusCard
         title={
           referrerName
-            ? `${referrerName} invited you to try Freebuff!`
-            : 'Welcome to Freebuff!'
+            ? `${referrerName} invited you to try AlanCode!`
+            : 'Welcome to AlanCode!'
         }
         description=""
         message="You're all set! Head back to your terminal to continue."
@@ -121,7 +121,7 @@ const Onboard = async ({ searchParams }: PageProps) => {
       <StatusCard
         title="Login link already used"
         description="This browser login link has already been used."
-        message="Return to your terminal to continue, or restart Freebuff if it is still waiting for login."
+        message="Return to your terminal to continue, or restart AlanCode if it is still waiting for login."
       />
     )
   }
