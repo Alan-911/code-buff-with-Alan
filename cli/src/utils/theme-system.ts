@@ -2,6 +2,7 @@ import { existsSync, readFileSync, readdirSync, statSync, watch } from 'fs'
 import { homedir } from 'os'
 import { dirname, join } from 'path'
 
+import { IS_FREEBUFF } from './constants'
 import { getCliEnv } from './env'
 
 import type { MarkdownPalette } from './markdown-renderer'
@@ -36,6 +37,12 @@ export function supportsTruecolor(env: CliEnv = getCliEnv()): boolean {
   
   const colorterm = env.COLORTERM?.toLowerCase()
   if (colorterm === 'truecolor' || colorterm === '24bit') {
+    _truecolorSupport = true
+    return true
+  }
+
+  // Windows Terminal supports 24-bit truecolor natively
+  if (process.env.WT_SESSION) {
     _truecolorSupport = true
     return true
   }
@@ -100,6 +107,12 @@ export function getLogoAccentColor(
   env: CliEnv = getCliEnv(),
 ): string {
   const isTruecolor = supportsTruecolor(env)
+  if (IS_FREEBUFF) {
+    if (themeName === 'dark') {
+      return isTruecolor ? '#00E5FF' : 'cyan'
+    }
+    return isTruecolor ? '#0284C7' : 'blue'
+  }
   // The primary green color - 'lime' is CSS bright green
   if (themeName === 'dark') {
     return isTruecolor ? '#9EFC62' : 'lime'
@@ -873,136 +886,260 @@ export function detectPlatformTheme(): ThemeName {
 }
 
 const DEFAULT_CHAT_THEMES: Record<ThemeName, ChatTheme> = {
-  dark: {
-    name: 'dark',
-    // Core semantic colors
-    primary: '#9EFC62',
-    secondary: '#a3aed0',
-    success: '#22c55e',
-    error: '#ef4444',
-    warning: '#FFA500',
-    info: '#9EFC62',
-    link: '#3B82F6',
-    directory: '#9CA3AF',
+  dark: IS_FREEBUFF
+    ? {
+        name: 'dark',
+        // Cyber Cyan & Obsidian — AlanCode personal workspace palette
+        primary: '#00E5FF',
+        secondary: '#7DD3FC',
+        success: '#10B981',
+        error: '#F43F5E',
+        warning: '#F59E0B',
+        info: '#38BDF8',
+        link: '#00E5FF',
+        directory: '#64748B',
 
-    // Neutral scale
-    foreground: '#f1f5f9',
-    background: 'transparent',
-    muted: '#acb3bf',
-    border: '#536175',
-    surface: '#202327',
-    surfaceHover: '#334155',
+        // Obsidian & dark steel neutrals
+        foreground: '#F8FAFC',
+        background: 'transparent',
+        muted: '#94A3B8',
+        border: '#1E3A5F',
+        surface: '#0B1220',
+        surfaceHover: '#16243D',
 
-    // Context-specific
-    aiLine: '#6b7280',
-    userLine: '#9EFC62',
+        // Context-specific
+        aiLine: '#38BDF8',
+        userLine: '#00E5FF',
 
-    // Agent backgrounds
-    agentToggleHeaderBg: '#f97316',
-    agentToggleExpandedBg: '#1d4ed8',
-    agentFocusedBg: '#334155',
-    agentContentBg: '#000000',
-    inputFg: '#f5f5f5',
-    inputFocusedFg: '#ffffff',
+        // Agent backgrounds
+        agentToggleHeaderBg: '#0284C7',
+        agentToggleExpandedBg: '#0369A1',
+        agentFocusedBg: '#16243D',
+        agentContentBg: '#060B14',
+        inputFg: '#F1F5F9',
+        inputFocusedFg: '#FFFFFF',
 
-    // Mode toggles
-    modeFastBg: '#f97316',
-    modeFastText: '#f97316',
-    modeMaxBg: '#dc2626',
-    modeMaxText: '#dc2626',
-    modePlanBg: '#1e40af',
-    modePlanText: '#1e40af',
+        // Mode toggles
+        modeFastBg: '#0284C7',
+        modeFastText: '#38BDF8',
+        modeMaxBg: '#E11D48',
+        modeMaxText: '#FB7185',
+        modePlanBg: '#4F46E5',
+        modePlanText: '#818CF8',
 
-    // Image card
-    imageCardBorder: '#6B7280',
+        // Image card
+        imageCardBorder: '#1E3A5F',
 
-    // Markdown
-    markdown: {
-      // Dark mode: slightly darker gray for less brightness
-      codeBackground: '#374151',
-      codeHeaderFg: '#5b647a',
-      inlineCodeFg: '#FF8534',
-      codeTextFg: '#f1f5f9',
-      headingFg: {
-        1: '#facc15',
-        2: '#facc15',
-        3: '#facc15',
-        4: '#facc15',
-        5: '#facc15',
-        6: '#facc15',
+        // Markdown
+        markdown: {
+          codeBackground: '#0F172A',
+          codeHeaderFg: '#38BDF8',
+          inlineCodeFg: '#22D3EE',
+          codeTextFg: '#F1F5F9',
+          headingFg: {
+            1: '#00E5FF',
+            2: '#38BDF8',
+            3: '#7DD3FC',
+            4: '#7DD3FC',
+            5: '#94A3B8',
+            6: '#94A3B8',
+          },
+          listBulletFg: '#00E5FF',
+          blockquoteBorderFg: '#1E3A5F',
+          blockquoteTextFg: '#E2E8F0',
+          dividerFg: '#1E293B',
+          codeMonochrome: false,
+        },
+      }
+    : {
+        name: 'dark',
+        // Core semantic colors
+        primary: '#9EFC62',
+        secondary: '#a3aed0',
+        success: '#22c55e',
+        error: '#ef4444',
+        warning: '#FFA500',
+        info: '#9EFC62',
+        link: '#3B82F6',
+        directory: '#9CA3AF',
+
+        // Neutral scale
+        foreground: '#f1f5f9',
+        background: 'transparent',
+        muted: '#acb3bf',
+        border: '#536175',
+        surface: '#202327',
+        surfaceHover: '#334155',
+
+        // Context-specific
+        aiLine: '#6b7280',
+        userLine: '#9EFC62',
+
+        // Agent backgrounds
+        agentToggleHeaderBg: '#f97316',
+        agentToggleExpandedBg: '#1d4ed8',
+        agentFocusedBg: '#334155',
+        agentContentBg: '#000000',
+        inputFg: '#f5f5f5',
+        inputFocusedFg: '#ffffff',
+
+        // Mode toggles
+        modeFastBg: '#f97316',
+        modeFastText: '#f97316',
+        modeMaxBg: '#dc2626',
+        modeMaxText: '#dc2626',
+        modePlanBg: '#1e40af',
+        modePlanText: '#1e40af',
+
+        // Image card
+        imageCardBorder: '#6B7280',
+
+        // Markdown
+        markdown: {
+          // Dark mode: slightly darker gray for less brightness
+          codeBackground: '#374151',
+          codeHeaderFg: '#5b647a',
+          inlineCodeFg: '#FF8534',
+          codeTextFg: '#f1f5f9',
+          headingFg: {
+            1: '#facc15',
+            2: '#facc15',
+            3: '#facc15',
+            4: '#facc15',
+            5: '#facc15',
+            6: '#facc15',
+          },
+          listBulletFg: '#a3aed0',
+          blockquoteBorderFg: '#334155',
+          blockquoteTextFg: '#e2e8f0',
+          dividerFg: '#283042',
+          codeMonochrome: false,
+        },
       },
-      listBulletFg: '#a3aed0',
-      blockquoteBorderFg: '#334155',
-      blockquoteTextFg: '#e2e8f0',
-      dividerFg: '#283042',
-      codeMonochrome: false,
-    },
-  },
-  light: {
-    name: 'light',
-    // Core semantic colors
-    primary: '#65A83E',
-    secondary: '#6b7280',
-    success: '#059669',
-    error: '#ef4444',
-    warning: '#F59E0B',
-    info: '#65A83E',
-    link: '#2563EB',
-    directory: '#6B7280',
+  light: IS_FREEBUFF
+    ? {
+        name: 'light',
+        // Crisp Ocean Cyan light theme for AlanCode
+        primary: '#0284C7',
+        secondary: '#475569',
+        success: '#059669',
+        error: '#E11D48',
+        warning: '#D97706',
+        info: '#0284C7',
+        link: '#0369A1',
+        directory: '#64748B',
 
-    // Neutral scale
-    foreground: '#111827',
-    background: 'transparent',
-    muted: '#6b7280',
-    border: '#d1d5db',
-    surface: '#f3f4f6',
-    surfaceHover: '#e5e7eb',
+        foreground: '#0F172A',
+        background: 'transparent',
+        muted: '#64748B',
+        border: '#CBD5E1',
+        surface: '#F1F5F9',
+        surfaceHover: '#E2E8F0',
 
-    // AI/User context
-    aiLine: '#6b7280',
-    userLine: '#65A83E',
+        aiLine: '#0284C7',
+        userLine: '#0369A1',
 
-    // Agent context
-    agentToggleHeaderBg: '#ea580c',
-    agentToggleExpandedBg: '#1d4ed8',
-    agentFocusedBg: '#f3f4f6',
-    agentContentBg: '#ffffff',
-    inputFg: '#111827',
-    inputFocusedFg: '#000000',
+        agentToggleHeaderBg: '#0284C7',
+        agentToggleExpandedBg: '#0369A1',
+        agentFocusedBg: '#E2E8F0',
+        agentContentBg: '#FFFFFF',
+        inputFg: '#0F172A',
+        inputFocusedFg: '#000000',
 
-    // Mode toggles
-    modeFastBg: '#f97316',
-    modeFastText: '#f97316',
-    modeMaxBg: '#dc2626',
-    modeMaxText: '#dc2626',
-    modePlanBg: '#1e40af',
-    modePlanText: '#1e40af',
+        modeFastBg: '#0284C7',
+        modeFastText: '#0284C7',
+        modeMaxBg: '#E11D48',
+        modeMaxText: '#E11D48',
+        modePlanBg: '#4F46E5',
+        modePlanText: '#4F46E5',
 
-    // Image card
-    imageCardBorder: '#6B7280',
+        imageCardBorder: '#94A3B8',
 
-    // Markdown
-    markdown: {
-      // Light mode: lighter gray background so inline code feels airy
-      codeBackground: '#f3f4f6',
-      codeHeaderFg: '#6b7280',
-      inlineCodeFg: '#C45A00',
-      codeTextFg: '#111827',
-      headingFg: {
-        1: '#dc2626',
-        2: '#dc2626',
-        3: '#dc2626',
-        4: '#dc2626',
-        5: '#dc2626',
-        6: '#dc2626',
+        markdown: {
+          codeBackground: '#F1F5F9',
+          codeHeaderFg: '#0369A1',
+          inlineCodeFg: '#0284C7',
+          codeTextFg: '#0F172A',
+          headingFg: {
+            1: '#0369A1',
+            2: '#0284C7',
+            3: '#0284C7',
+            4: '#0284C7',
+            5: '#475569',
+            6: '#475569',
+          },
+          listBulletFg: '#0284C7',
+          blockquoteBorderFg: '#CBD5E1',
+          blockquoteTextFg: '#334155',
+          dividerFg: '#E2E8F0',
+          codeMonochrome: false,
+        },
+      }
+    : {
+        name: 'light',
+        // Core semantic colors
+        primary: '#65A83E',
+        secondary: '#6b7280',
+        success: '#059669',
+        error: '#ef4444',
+        warning: '#F59E0B',
+        info: '#65A83E',
+        link: '#2563EB',
+        directory: '#6B7280',
+
+        // Neutral scale
+        foreground: '#111827',
+        background: 'transparent',
+        muted: '#6b7280',
+        border: '#d1d5db',
+        surface: '#f3f4f6',
+        surfaceHover: '#e5e7eb',
+
+        // AI/User context
+        aiLine: '#6b7280',
+        userLine: '#65A83E',
+
+        // Agent context
+        agentToggleHeaderBg: '#ea580c',
+        agentToggleExpandedBg: '#1d4ed8',
+        agentFocusedBg: '#f3f4f6',
+        agentContentBg: '#ffffff',
+        inputFg: '#111827',
+        inputFocusedFg: '#000000',
+
+        // Mode toggles
+        modeFastBg: '#f97316',
+        modeFastText: '#f97316',
+        modeMaxBg: '#dc2626',
+        modeMaxText: '#dc2626',
+        modePlanBg: '#1e40af',
+        modePlanText: '#1e40af',
+
+        // Image card
+        imageCardBorder: '#6B7280',
+
+        // Markdown
+        markdown: {
+          // Light mode: lighter gray background so inline code feels airy
+          codeBackground: '#f3f4f6',
+          codeHeaderFg: '#6b7280',
+          inlineCodeFg: '#C45A00',
+          codeTextFg: '#111827',
+          headingFg: {
+            1: '#dc2626',
+            2: '#dc2626',
+            3: '#dc2626',
+            4: '#dc2626',
+            5: '#dc2626',
+            6: '#dc2626',
+          },
+          listBulletFg: '#6b7280',
+          blockquoteBorderFg: '#d1d5db',
+          blockquoteTextFg: '#374151',
+          dividerFg: '#e5e7eb',
+          codeMonochrome: false,
+        },
       },
-      listBulletFg: '#6b7280',
-      blockquoteBorderFg: '#d1d5db',
-      blockquoteTextFg: '#374151',
-      dividerFg: '#e5e7eb',
-      codeMonochrome: false,
-    },
-  },
 }
 
 export const chatThemes = {

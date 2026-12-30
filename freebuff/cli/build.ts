@@ -37,6 +37,12 @@ const result = spawnSync(
     env: {
       ...process.env,
       FREEBUFF_MODE: 'true',
+      NEXT_PUBLIC_CB_ENVIRONMENT:
+        process.env.ALANCODE_DEV_BUILD === 'true' ? 'dev' : 'prod',
+      NEXT_PUBLIC_CODEBUFF_APP_URL:
+        process.env.ALANCODE_DEV_BUILD === 'true'
+          ? (process.env.NEXT_PUBLIC_CODEBUFF_APP_URL ?? 'http://localhost:3000')
+          : 'https://www.codebuff.com',
     },
   },
 )

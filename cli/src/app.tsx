@@ -1,8 +1,10 @@
+import { TextAttributes } from '@opentui/core'
 import { isRetryableStatusCode, getErrorStatusCode } from '@codebuff/sdk'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useShallow } from 'zustand/react/shallow'
 
 import { Chat } from './chat'
+import { AlanCodeLockScreen } from './components/alancode-lock-screen'
 import { ChatHistoryScreen } from './components/chat-history-screen'
 import { FreebuffSupersededScreen } from './components/freebuff-superseded-screen'
 import { LoginModal } from './components/login-modal'
@@ -43,6 +45,7 @@ interface AppProps {
   initialMode?: AgentMode
   showProjectPicker: boolean
   onProjectChange: (projectPath: string) => void
+  setPasswordMode?: boolean
 }
 
 export const App = ({
@@ -56,7 +59,11 @@ export const App = ({
   initialMode,
   showProjectPicker,
   onProjectChange,
+  setPasswordMode = false,
 }: AppProps) => {
+  const [isWorkspaceUnlocked, setIsWorkspaceUnlocked] = useState(
+    !IS_FREEBUFF,
+  )
   const { contentMaxWidth, terminalWidth } = useTerminalDimensions()
   const theme = useTheme()
 
@@ -223,11 +230,31 @@ export const App = ({
         >
           {logoComponent}
         </box>
-        <text
-          style={{ wrapMode: 'word', marginBottom: 1, fg: theme.foreground }}
-        >
-          {IS_FREEBUFF ? 'AlanCode' : 'Codebuff'} will run commands on your behalf to help you build.
-        </text>
+        {IS_FREEBUFF ? (
+          <box
+            style={{
+              flexDirection: 'column',
+              marginBottom: 1,
+              gap: 0,
+            }}
+          >
+            <text
+              style={{ fg: theme.primary }}
+              attributes={TextAttributes.BOLD}
+            >
+              ◆ ALANCODE PERSONAL WORKSPACE
+            </text>
+            <text style={{ wrapMode: 'word', fg: theme.muted }}>
+              Ready to build, edit, and run commands in your terminal.
+            </text>
+          </box>
+        ) : (
+          <text
+            style={{ wrapMode: 'word', marginBottom: 1, fg: theme.foreground }}
+          >
+            Codebuff will run commands on your behalf to help you build.
+          </text>
+        )}
         <text
           style={{ wrapMode: 'word', marginBottom: 1, fg: theme.foreground }}
         >
@@ -258,6 +285,16 @@ export const App = ({
       authStatus = 'unreachable'
     }
     // 4xx client errors (401, 403, etc.) keep 'ok' - network is fine, just auth failed
+  }
+
+  // Require AlanCode workspace password before accessing the workspace
+  if (IS_FREEBUFF && !isWorkspaceUnlocked) {
+    return (
+      <AlanCodeLockScreen
+        forceChangePassword={setPasswordMode}
+        onUnlocked={() => setIsWorkspaceUnlocked(true)}
+      />
+    )
   }
 
   // Render project picker FIRST when at home directory or outside a project.

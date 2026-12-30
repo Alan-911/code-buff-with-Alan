@@ -103,6 +103,7 @@ type ParsedArgs = {
   continueId?: string | null
   cwd?: string
   initialMode?: AgentMode
+  setPassword: boolean
 }
 
 function parseArgs(): ParsedArgs {
@@ -121,6 +122,10 @@ function parseArgs(): ParsedArgs {
       .option(
         '--cwd <directory>',
         'Set the working directory (default: current directory)',
+      )
+      .option(
+        '--set-password',
+        'Set or change your AlanCode terminal workspace password',
       )
       .addHelpText('after', '\nCommands:\n  login                          Log in to your account')
       .helpOption('-h, --help', 'Show this help message')
@@ -182,6 +187,7 @@ function parseArgs(): ParsedArgs {
         : null,
     cwd: options.cwd,
     initialMode,
+    setPassword: Boolean(options.setPassword),
   }
 }
 
@@ -284,6 +290,7 @@ async function main(): Promise<void> {
     continueId,
     cwd,
     initialMode,
+    setPassword,
   } = parseArgs()
 
   const isLoginCommand = process.argv[2] === 'login'
@@ -442,6 +449,7 @@ async function main(): Promise<void> {
         initialMode={initialMode}
         showProjectPicker={showProjectPickerScreen}
         onProjectChange={handleProjectChange}
+        setPasswordMode={setPassword}
       />
     )
   }
