@@ -38,6 +38,18 @@ export const FREEBUFF_DEEPSEEK_V4_FLASH_MODEL_ID = 'deepseek/deepseek-v4-flash'
 export const FREEBUFF_GLM_MODEL_ID = 'z-ai/glm-5.1'
 export const FREEBUFF_KIMI_MODEL_ID = 'moonshotai/kimi-k2.6'
 export const FREEBUFF_MINIMAX_MODEL_ID = 'minimax/minimax-m2.7'
+export const FREEBUFF_GEMINI_4_ARGON_MODEL_ID = 'google/gemini-4-argon'
+export const FREEBUFF_KIMI_K3_ECO_MODEL_ID = 'crof/kimi-k3-eco'
+export const FREEBUFF_GPT_61_SOL_MODEL_ID = 'openai/gpt-6.1-sol'
+export const FREEBUFF_GPT_61_TERRA_MODEL_ID = 'openai/gpt-6.1-terra'
+export const FREEBUFF_GPT_6_LUNA_MODEL_ID = 'openai/gpt-6-luna'
+export const FREEBUFF_MIMO_V25_MODEL_ID = 'mimo/mimo-v2.5'
+export const FREEBUFF_MIMO_V26_PRO_MODEL_ID = 'mimo/mimo-v2.6-pro'
+export const FREEBUFF_SOLAR_PRO_4_MODEL_ID = 'upstage/solar-pro4'
+export const FREEBUFF_SOLAR_MINI_4_MODEL_ID = 'upstage/solar-mini4'
+export const FREEBUFF_GEMINI_38_FLASH_MODEL_ID = 'google/gemini-3.8-flash'
+export const FREEBUFF_MUSE_SPARK_13_CONTRIBUTOR_MODEL_ID =
+  'meta/muse-spark-1.3-contributor'
 export const FREEBUFF_PREMIUM_SESSION_LIMIT = 5
 export const FREEBUFF_LIMITED_SESSION_LIMIT = 5
 export const FREEBUFF_PREMIUM_SESSION_RESET_TIMEZONE = 'America/Los_Angeles'
@@ -75,34 +87,102 @@ export function canFreebuffModelSpawnGeminiThinker(modelId: string): boolean {
 
 export const FREEBUFF_MODELS = [
   {
+    id: FREEBUFF_GEMINI_4_ARGON_MODEL_ID,
+    displayName: 'Gemini 4 Argon',
+    tagline: 'Google flagship',
+    availability: 'always',
+  },
+  {
+    id: FREEBUFF_KIMI_K3_ECO_MODEL_ID,
+    displayName: 'Kimi K3',
+    tagline: 'Via CrofAI',
+    availability: 'always',
+  },
+  {
+    id: FREEBUFF_GPT_61_SOL_MODEL_ID,
+    displayName: 'GPT-6.1 Sol',
+    tagline: 'OpenAI flagship · 1/day',
+    availability: 'always',
+  },
+  {
+    id: FREEBUFF_GPT_61_TERRA_MODEL_ID,
+    displayName: 'GPT-6.1 Terra',
+    tagline: 'OpenAI · 2/day',
+    availability: 'always',
+  },
+  {
+    id: FREEBUFF_GPT_6_LUNA_MODEL_ID,
+    displayName: 'GPT-6 Luna',
+    tagline: 'Strong all-around',
+    availability: 'always',
+  },
+  {
+    id: FREEBUFF_MIMO_V26_PRO_MODEL_ID,
+    displayName: 'MiMo 2.6 Pro',
+    tagline: 'Strong reasoning',
+    availability: 'always',
+  },
+  {
+    id: FREEBUFF_GEMINI_38_FLASH_MODEL_ID,
+    displayName: 'Gemini 3.8 Flash',
+    tagline: 'Fast & capable',
+    availability: 'always',
+  },
+  {
+    id: FREEBUFF_MUSE_SPARK_13_CONTRIBUTOR_MODEL_ID,
+    displayName: 'Muse Spark 1.3',
+    tagline: 'Falls back when busy',
+    availability: 'always',
+  },
+  {
+    id: FREEBUFF_DEEPSEEK_V4_FLASH_MODEL_ID,
+    displayName: 'DeepSeek V4.1 Flash',
+    tagline: 'Smart & Fast',
+    availability: 'always',
+    warning: 'Collects data for training',
+  },
+  {
+    id: FREEBUFF_SOLAR_PRO_4_MODEL_ID,
+    displayName: 'Solar Pro 4',
+    tagline: '0 Freebucks promo',
+    availability: 'always',
+    warning: 'Collects data for training',
+  },
+  {
+    id: FREEBUFF_SOLAR_MINI_4_MODEL_ID,
+    displayName: 'Solar Mini 4',
+    tagline: 'Fast · 0 Freebucks',
+    availability: 'always',
+    warning: 'Collects data for training',
+  },
+  {
+    id: FREEBUFF_MIMO_V25_MODEL_ID,
+    displayName: 'MiMo v2.6 Flash Fast',
+    tagline: 'Balanced',
+    availability: 'always',
+  },
+] as const satisfies readonly FreebuffModelOption[]
+
+export const LEGACY_FREEBUFF_MODELS = [
+  {
     id: FREEBUFF_DEEPSEEK_V4_PRO_MODEL_ID,
     displayName: 'DeepSeek V4 Pro',
-    tagline: 'Smartest',
+    tagline: 'Legacy',
     availability: 'always',
     warning: 'Collects data for training',
   },
   {
     id: FREEBUFF_KIMI_MODEL_ID,
     displayName: 'Kimi K2.6',
-    tagline: 'Balanced',
+    tagline: 'Legacy',
     availability: 'always',
-  },
-  {
-    id: FREEBUFF_DEEPSEEK_V4_FLASH_MODEL_ID,
-    displayName: 'DeepSeek V4 Flash',
-    tagline: 'Most efficient',
-    availability: 'always',
-    warning: 'Collects data for training',
   },
   {
     id: FREEBUFF_MINIMAX_MODEL_ID,
     displayName: 'MiniMax M2.7',
-    tagline: 'Fastest',
+    tagline: 'Legacy',
     availability: 'always',
   },
-] as const satisfies readonly FreebuffModelOption[]
-
-export const LEGACY_FREEBUFF_MODELS = [
   {
     id: FREEBUFF_GLM_MODEL_ID,
     displayName: 'GLM 5.1',
@@ -112,6 +192,14 @@ export const LEGACY_FREEBUFF_MODELS = [
 ] as const satisfies readonly FreebuffModelOption[]
 
 export const FREEBUFF_PREMIUM_MODEL_IDS = [
+  FREEBUFF_GEMINI_4_ARGON_MODEL_ID,
+  FREEBUFF_KIMI_K3_ECO_MODEL_ID,
+  FREEBUFF_GPT_61_SOL_MODEL_ID,
+  FREEBUFF_GPT_61_TERRA_MODEL_ID,
+  FREEBUFF_GPT_6_LUNA_MODEL_ID,
+  FREEBUFF_MIMO_V26_PRO_MODEL_ID,
+  FREEBUFF_GEMINI_38_FLASH_MODEL_ID,
+  FREEBUFF_MUSE_SPARK_13_CONTRIBUTOR_MODEL_ID,
   FREEBUFF_DEEPSEEK_V4_PRO_MODEL_ID,
   FREEBUFF_KIMI_MODEL_ID,
   FREEBUFF_GLM_MODEL_ID,
@@ -132,14 +220,14 @@ export type FreebuffPremiumModelId = (typeof FREEBUFF_PREMIUM_MODEL_IDS)[number]
  *  Callers that need a guaranteed-available id for resolution / auto-fallbacks
  *  should use FALLBACK_FREEBUFF_MODEL_ID instead. */
 export const DEFAULT_FREEBUFF_MODEL_ID: FreebuffModelId =
-  FREEBUFF_MINIMAX_MODEL_ID
+  FREEBUFF_DEEPSEEK_V4_FLASH_MODEL_ID
 
 /** Always-available fallback used when the requested model can't be served
  *  right now (unknown id, deployment hours closed, etc.). Kept distinct from
  *  DEFAULT_FREEBUFF_MODEL_ID so a new user's "preferred default" can be the
  *  smartest model without auto-flipping anyone to a closed serverless model. */
 export const FALLBACK_FREEBUFF_MODEL_ID: FreebuffModelId =
-  FREEBUFF_MINIMAX_MODEL_ID
+  FREEBUFF_DEEPSEEK_V4_FLASH_MODEL_ID
 
 export const LIMITED_FREEBUFF_MODEL_ID: FreebuffModelId =
   FREEBUFF_DEEPSEEK_V4_FLASH_MODEL_ID

@@ -4,10 +4,21 @@ import { FREEBUFF_GEMINI_THINKER_AGENT_ID } from './freebuff-gemini-thinker'
 import {
   FREEBUFF_DEEPSEEK_V4_FLASH_MODEL_ID,
   FREEBUFF_DEEPSEEK_V4_PRO_MODEL_ID,
+  FREEBUFF_GEMINI_38_FLASH_MODEL_ID,
+  FREEBUFF_GEMINI_4_ARGON_MODEL_ID,
   FREEBUFF_GEMINI_PRO_MODEL_ID,
   FREEBUFF_GLM_MODEL_ID,
+  FREEBUFF_GPT_61_SOL_MODEL_ID,
+  FREEBUFF_GPT_61_TERRA_MODEL_ID,
+  FREEBUFF_GPT_6_LUNA_MODEL_ID,
+  FREEBUFF_KIMI_K3_ECO_MODEL_ID,
   FREEBUFF_KIMI_MODEL_ID,
+  FREEBUFF_MIMO_V25_MODEL_ID,
+  FREEBUFF_MIMO_V26_PRO_MODEL_ID,
   FREEBUFF_MINIMAX_MODEL_ID,
+  FREEBUFF_MUSE_SPARK_13_CONTRIBUTOR_MODEL_ID,
+  FREEBUFF_SOLAR_MINI_4_MODEL_ID,
+  FREEBUFF_SOLAR_PRO_4_MODEL_ID,
   SUPPORTED_FREEBUFF_MODELS,
 } from './freebuff-models'
 
@@ -28,8 +39,19 @@ export const FREE_COST_MODE = 'free' as const
 export const FREEBUFF_ROOT_AGENT_IDS = [
   'base2-free',
   'base2-free-kimi',
+  'base2-free-kimi-k3-eco',
   'base2-free-deepseek',
   'base2-free-deepseek-flash',
+  'base2-free-gemini-4-argon',
+  'base2-free-gpt-6-1-sol',
+  'base2-free-gpt-6-1-terra',
+  'base2-free-luna-6',
+  'base2-free-mimo',
+  'base2-free-mimo-2-6-pro',
+  'base2-free-solar-pro4',
+  'base2-free-solar-mini4',
+  'base2-free-gemini-3-8-flash',
+  'base2-free-muse-spark-1-3',
 ] as const
 const FREEBUFF_ROOT_AGENT_ID_SET: ReadonlySet<string> = new Set(
   FREEBUFF_ROOT_AGENT_IDS,
@@ -41,8 +63,19 @@ const FREEBUFF_ALLOWED_MODEL_IDS = SUPPORTED_FREEBUFF_MODELS.map(
 export const FREEBUFF_ROOT_AGENT_ID_BY_MODEL: Record<string, string> = {
   [FREEBUFF_MINIMAX_MODEL_ID]: 'base2-free',
   [FREEBUFF_KIMI_MODEL_ID]: 'base2-free-kimi',
+  [FREEBUFF_KIMI_K3_ECO_MODEL_ID]: 'base2-free-kimi-k3-eco',
   [FREEBUFF_DEEPSEEK_V4_PRO_MODEL_ID]: 'base2-free-deepseek',
   [FREEBUFF_DEEPSEEK_V4_FLASH_MODEL_ID]: 'base2-free-deepseek-flash',
+  [FREEBUFF_GEMINI_4_ARGON_MODEL_ID]: 'base2-free-gemini-4-argon',
+  [FREEBUFF_GPT_61_SOL_MODEL_ID]: 'base2-free-gpt-6-1-sol',
+  [FREEBUFF_GPT_61_TERRA_MODEL_ID]: 'base2-free-gpt-6-1-terra',
+  [FREEBUFF_GPT_6_LUNA_MODEL_ID]: 'base2-free-luna-6',
+  [FREEBUFF_MIMO_V25_MODEL_ID]: 'base2-free-mimo',
+  [FREEBUFF_MIMO_V26_PRO_MODEL_ID]: 'base2-free-mimo-2-6-pro',
+  [FREEBUFF_SOLAR_PRO_4_MODEL_ID]: 'base2-free-solar-pro4',
+  [FREEBUFF_SOLAR_MINI_4_MODEL_ID]: 'base2-free-solar-mini4',
+  [FREEBUFF_GEMINI_38_FLASH_MODEL_ID]: 'base2-free-gemini-3-8-flash',
+  [FREEBUFF_MUSE_SPARK_13_CONTRIBUTOR_MODEL_ID]: 'base2-free-muse-spark-1-3',
 }
 
 export const FREEBUFF_REVIEWER_AGENT_ID_BY_MODEL: Record<string, string> = {
@@ -74,8 +107,21 @@ export const FREE_MODE_AGENT_MODELS: Record<string, Set<string>> = {
     FREEBUFF_KIMI_MODEL_ID,
   ]),
   'base2-free-kimi': new Set([FREEBUFF_KIMI_MODEL_ID]),
+  'base2-free-kimi-k3-eco': new Set([FREEBUFF_KIMI_K3_ECO_MODEL_ID]),
   'base2-free-deepseek': new Set([FREEBUFF_DEEPSEEK_V4_PRO_MODEL_ID]),
   'base2-free-deepseek-flash': new Set([FREEBUFF_DEEPSEEK_V4_FLASH_MODEL_ID]),
+  'base2-free-gemini-4-argon': new Set([FREEBUFF_GEMINI_4_ARGON_MODEL_ID]),
+  'base2-free-gpt-6-1-sol': new Set([FREEBUFF_GPT_61_SOL_MODEL_ID]),
+  'base2-free-gpt-6-1-terra': new Set([FREEBUFF_GPT_61_TERRA_MODEL_ID]),
+  'base2-free-luna-6': new Set([FREEBUFF_GPT_6_LUNA_MODEL_ID]),
+  'base2-free-mimo': new Set([FREEBUFF_MIMO_V25_MODEL_ID]),
+  'base2-free-mimo-2-6-pro': new Set([FREEBUFF_MIMO_V26_PRO_MODEL_ID]),
+  'base2-free-solar-pro4': new Set([FREEBUFF_SOLAR_PRO_4_MODEL_ID]),
+  'base2-free-solar-mini4': new Set([FREEBUFF_SOLAR_MINI_4_MODEL_ID]),
+  'base2-free-gemini-3-8-flash': new Set([FREEBUFF_GEMINI_38_FLASH_MODEL_ID]),
+  'base2-free-muse-spark-1-3': new Set([
+    FREEBUFF_MUSE_SPARK_13_CONTRIBUTOR_MODEL_ID,
+  ]),
 
   // File exploration agents
   'file-picker': new Set(['google/gemini-2.5-flash-lite']),

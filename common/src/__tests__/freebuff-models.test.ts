@@ -22,12 +22,12 @@ import {
 } from '../constants/freebuff-models'
 
 describe('freebuff model availability', () => {
-  test('defaults to MiniMax M2.7 for base2-free', () => {
-    expect(DEFAULT_FREEBUFF_MODEL_ID).toBe(FREEBUFF_MINIMAX_MODEL_ID)
+  test('defaults to DeepSeek V4.1 Flash for base2-free', () => {
+    expect(DEFAULT_FREEBUFF_MODEL_ID).toBe(FREEBUFF_DEEPSEEK_V4_FLASH_MODEL_ID)
   })
 
-  test('DeepSeek Pro carries the data-collection warning so users see it before picking', () => {
-    const deepseek = FREEBUFF_MODELS.find(
+  test('DeepSeek Pro carries the data-collection warning in supported catalog', () => {
+    const deepseek = SUPPORTED_FREEBUFF_MODELS.find(
       (m) => m.id === FREEBUFF_DEEPSEEK_V4_PRO_MODEL_ID,
     )
     expect(deepseek?.warning).toBe('Collects data for training')
